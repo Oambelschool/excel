@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-brand-charcoal: #2D3035;
+  --color-brand-beige: #F4F4F1;
+  --color-brand-paper: #E0E0DB;
+  --color-brand-red: #E63946;
+  --color-brand-yellow: #FFC107;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-charcoal;
+  }
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 0;
+  }
+  body {
+    background: white !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .slide-container {
+    border: none !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    height: 100vh !important;
+    page-break-after: always !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .slide-backdrop {
+    display: none !important;
+  }
+}
